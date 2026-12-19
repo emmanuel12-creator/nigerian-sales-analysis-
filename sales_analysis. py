@@ -1,0 +1,34 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Nigerian supermarket sales data 
+
+ data = {
+ 'Product': ['Rice', 'Garri', 'Indomie', 'Milk', 'Beans'] * 20,
+                                   'Quantity': [10, 15, 8,12,20,11,14,9,13, 18] * 10,
+                                   'Price':[5000, 2000, 1500, 3000,2500] * 20
+         }                          
+
+sales_df = pd.DataFrame(data)
+sales_df['Total_Sales'] = 
+sales_df['Quantity'] * sales_df['Price']
+
+# 1. Total sales by product
+sales_by_product =
+sales_df.groupby('Product')
+['Total_Sales'].sum().sort_values(ascending=False)
+print(sales_by_product)
+
+# 2. Total quantity sold by product
+quantity_by_product = 
+sales_df.groupby('Product')
+['Quantity'].sum().sort_values(ascending=False)
+print(quantity_by_product)
+
+# 3. Chart
+sales_by_product.plot(kind='bar')
+plt.title('Total Sales by Product')
+plt.ylabel('Sales in Naira')
+plt.tight_layout()
+plt.savefig('sales_chart.png')
+plt.show()
